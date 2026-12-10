@@ -1,10 +1,11 @@
 # Sistem Pakar Diagnosis Gangguan Listrik & Colokan Kamar Kost
 
 Proyek Ujian Akhir Semester (UAS) 
-Nama    :HARIS KHAIRUL ILMI
-Kelas   :05TPLE014
-Mata Kuliah :KECERDASAN BUATAN
-— Program Studi Teknik Informatika, Universitas Pamulang.
+- Nama    :HARIS KHAIRUL ILMI
+- Kelas   :05TPLE014
+- Mata Kuliah :KECERDASAN BUATAN
+- Program Studi Teknik Informatika
+- **UNIVERSITAS PAMULANG**
 
 ## Deskripsi Singkat
 Aplikasi berbasis web ini mengimplementasikan metode **Forward Chaining** dan **Certainty Factor (CF)** untuk mendiagnosis potensi gangguan kelistrikan dan stopkontak di kamar kost berdasarkan 10 fakta/gejala, 10 aturan produksi (`IF-THEN`), dan 5 kesimpulan diagnosis beserta rekomendasi penanganan aman.
