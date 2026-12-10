@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Pakar Diagnosis Gangguan Listrik Kamar Kost</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <span class="badge">UAS Kecerdasan Buatan &bull; Sistem Pakar (Forward Chaining + Certainty Factor)</span>
+      <h1>Diagnosis Gangguan Listrik &amp; Colokan Kamar Kost</h1>
+      <p class="subtitle">
+        Aplikasi sistem pakar untuk membantu penghuni kost mendiagnosis penyebab gangguan kelistrikan kamar secara sistematis
+        berdasarkan gejala yang diamati dan tingkat keyakinan pengguna.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panduan Singkat -->
+    <section class="card info-card">
+      <h2>Petunjuk Penggunaan &amp; Keselamatan</h2>
+      <ol>
+        <li>Pilih minimal <strong>1 gejala</strong> yang sesuai dengan kondisi kelistrikan di kamar kost Anda.</li>
+        <li>Tentukan tingkat keyakinan Anda pada setiap gejala yang dipilih (<em>Kurang Yakin</em> s.d. <em>Sangat Yakin</em>).</li>
+        <li>Klik tombol <strong>Proses Diagnosis</strong> untuk menjalankan penalaran <em>Forward Chaining</em> dan perhitungan <em>Certainty Factor</em>.</li>
+        <li>Gunakan tombol <strong>Reset / Ulang Konsultasi</strong> untuk menguji skenario kasus lainnya.</li>
+      </ol>
+      <div class="safety-box">
+        <strong>Catatan Keamanan &amp; Batasan Sistem:</strong> Aplikasi ini adalah prototipe edukasi untuk diagnosis awal.
+        Jika tercium bau gosong, muncul asap, percikan api, atau korsleting berulang, segera matikan MCB kamar dan hubungi pengelola kost atau teknisi listrik berlisensi.
+      </div>
+    </section>
+
+    <!-- Form Input Gejala -->
+    <section class="card">
+      <div class="section-header">
+        <h2>1. Input Gejala &amp; Tingkat Keyakinan</h2>
+        <span class="pill" id="selected-count">0 gejala dipilih</span>
+      </div>
+
+      <div id="validation-alert" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="diagnosis-form" novalidate>
+        <div class="table-wrapper">
+          <table class="symptom-table">
+            <thead>
+              <tr>
+                <th style="width: 55px;">Pilih</th>
+                <th style="width: 75px;">Kode</th>
+                <th>Deskripsi Gejala / Fakta</th>
+                <th style="width: 220px;">Tingkat Keyakinan (CF User)</th>
+              </tr>
+            </thead>
+            <tbody id="symptom-list">
+              <!-- Diisi otomatis oleh script.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="action-buttons">
+          <button type="submit" class="btn btn-primary">Proses Diagnosis</button>
+          <button type="button" id="btn-sample" class="btn btn-secondary">Isi Contoh Skenario (MCB Trip)</button>
+          <button type="button" id="btn-reset" class="btn btn-outline">Reset / Ulang Konsultasi</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Hasil Diagnosis -->
+    <section id="result-section" class="hidden">
+      <!-- Ringkasan Kesimpulan Utama -->
+      <div class="card result-highlight">
+        <h2>2. Hasil Akhir Diagnosis</h2>
+        <div id="primary-diagnosis"></div>
+      </div>
+
+      <!-- Peringkat Semua Kemungkinan Kesimpulan -->
+      <div class="card">
+        <h2>3. Peringkat Seluruh Kesimpulan yang Terpenuhi</h2>
+        <div id="all-conclusions"></div>
+      </div>
+
+      <!-- Transparansi Penalaran Forward Chaining & Perhitungan CF -->
+      <div class="card">
+        <h2>4. Jejak Inferensi (Forward Chaining) &amp; Perhitungan Certainty Factor</h2>
+        <p class="muted">
+          Bagian ini menampilkan fakta awal yang aktif, aturan <code>IF-THEN</code> yang terpicu, nilai CF tiap aturan, serta proses penggabungan CF (<em>CF Combine</em>) jika terdapat lebih dari satu aturan untuk kesimpulan yang sama.
+        </p>
+        <div id="inference-trace"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Prototipe Sistem Pakar &bull; Metode Forward Chaining &amp; Certainty Factor &bull; Universitas Pamulang</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
